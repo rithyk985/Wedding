@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Him & Her — Wedding Invitation</title>
+<meta name="claude:search" content="A wedding invitation website with a full-screen animated background of drifting golden light and falling petals, a countdown, event details and an RSVP form. Looks like a modern wedding save-the-date or invitation page in deep green and champagne gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+    
+:root{
+ --night:#0e211d; --gold:#d9b97a; --blush:#f1cfc9; --ivory:#faf6ee;
+ --bg:#faf6ee; --ink:#1d2b27; --muted:#5d6b66; --panel:#ffffff; --line:#e4dccb; --accent:#8a6a2a;
+ --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+ --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){--bg:#0e211d;--ink:#f3ece0;--muted:#aebbb5;--panel:#143029;--line:#27443b;--accent:#d9b97a}
+}
+:root[data-theme="dark"]{--bg:#0e211d;--ink:#f3ece0;--muted:#aebbb5;--panel:#143029;--line:#27443b;--accent:#d9b97a}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1.05rem/1.7 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;color:var(--ivory);background:var(--night);overflow:hidden;isolation:isolate}
+.hero video,.hero canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero video{opacity:0;transition:opacity 1.2s}
+.hero video.on{opacity:.85}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,rgba(14,33,29,.15),rgba(14,33,29,.75))}
+.hero-in{padding:2rem 1.25rem;max-width:44rem;animation:rise 2.2s cubic-bezier(.2,.7,.2,1) both}
+.pre{font-size:.95rem;letter-spacing:.06em;color:var(--blush);margin:0 0 1.4rem}
+.names{font-size:clamp(3.4rem,13vw,8.5rem);line-height:.92;font-style:italic;font-weight:300;letter-spacing:-.01em}
+.names span{display:block;font-size:.34em;font-style:normal;color:var(--gold);margin:.35em 0}
+.when{margin:2rem 0 0;font-size:1.05rem;letter-spacing:.04em}
+.cta{display:inline-block;margin-top:2.2rem;padding:.85rem 2.1rem;border:1px solid var(--gold);color:var(--ivory);text-decoration:none;border-radius:999px;transition:background .3s,color .3s}
+.cta:hover{background:var(--gold);color:var(--night)}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* SECTIONS */
+section.s{padding:clamp(4rem,10vw,7rem) 1.25rem}
+.wrap{max-width:60rem;margin:0 auto}
+.s h2{font-size:clamp(2.2rem,6vw,3.6rem);font-style:italic;text-align:center;margin-bottom:1.2rem}
+.lead{max-width:36rem;margin:0 auto;text-align:center;color:var(--muted)}
+.count{display:flex;justify-content:center;gap:clamp(.8rem,4vw,2.5rem);margin-top:2.5rem;flex-wrap:wrap}
+.count div{min-width:4.5rem;text-align:center}
+.count b{display:block;font:300 clamp(2.4rem,8vw,4rem)/1 var(--serif);color:var(--accent)}
+.count small{color:var(--muted);font-size:.9rem}
+
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin-top:2.5rem}
+.ev{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.8rem}
+.ev h3{font-size:1.9rem;font-style:italic;color:var(--accent)}
+.ev p{margin:.4rem 0 0;color:var(--muted)}
+.ev strong{color:var(--ink);font-weight:500}
+
+
+.band{background:var(--night);color:var(--ivory)}
+.band .lead{color:#c9d3ce}
+.band h2{color:var(--gold)}
+
+form{max-width:30rem;margin:2.5rem auto 0;display:grid;gap:1rem}
+label{display:grid;gap:.35rem;font-size:.95rem;color:#c9d3ce}
+input,select,textarea{font:inherit;color:var(--ivory);background:rgba(255,255,255,.06);border:1px solid rgba(217,185,122,.4);border-radius:12px;padding:.8rem 1rem}
+select option{color:#1d2b27}
+button{font:500 1rem var(--sans);padding:.9rem 1.5rem;border-radius:999px;border:0;background:var(--gold);color:var(--night);cursor:pointer;transition:transform .2s}
+button:hover{transform:translateY(-2px)}
+.ok{display:none;text-align:center;font:italic 300 1.8rem var(--serif);color:var(--gold);margin-top:2rem}
+footer{text-align:center;padding:2.5rem 1rem;color:var(--muted);font-size:.9rem}
+
+@media (prefers-reduced-motion:reduce){.hero-in{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <!-- Optional real video: set VIDEO_URL in the script below -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <video id="vid" muted loop playsinline aria-hidden="true"></video>
+  <div class="hero-in">
+    <p class="pre">Happy Wedding day</p>
+    <h1 class="names">Keom Toch<span>and</span>Sman Chandern</h1>
+    <p class="when">Wednesday, 5 Match 2026 &nbsp;·&nbsp; Banteay Mean jey</p>
+    <a class="cta" href="#rsvp">Reply to the invitation</a>
+  </div>
+</header>
+
+<section class="s">
+  <div class="wrap">
+    <h2>We are getting married</h2>
+    <p class="lead">After Two munths of small adventures, we are saying yes to the biggest one. Join us for a day of music, good food and a lot of love.</p>
+    <div class="count" id="count" role="timer" aria-label="Time until the wedding">
+      <div><b id="y">0</b><small>Years</small></div>
+      <div><b id="mon">2</b><small>Months</small></div>
+      <div><b id="d">10</b><small>Days</small></div>
+      <div><b id="h">12</b><small>Hours</small></div>
+      <div><b id="m">51</b><small>Minutes</small></div>
+      <div><b id="s">0</b><small>Seconds</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <h2>The day</h2>
+    <div class="events">
+      <article class="ev"><h3>Ceremony</h3><p><strong>9:00 AM</strong><br>Kokjmbork Village<br>Please arrive by 8:30.</p></article>
+      <article class="ev"><h3>Lunch</h3><p><strong>12:00 PM</strong><br>Riverside Pavilion<br>A family-style feast.</p></article>
+      <article class="ev"><h3>Reception</h3><p><strong>6:00 PM</strong><br>The Grand Ballroom<br>Dinner, dancing, dress in jewel tones.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="s band" id="rsvp">
+  <div class="wrap">
+    <h2>Will you celebrate with us?</h2>
+    <p class="lead">Please reply by 1 January 2026.</p>
+    <form id="rsvp-form">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Attending
+        <select name="going"><option>Joyfully accepts</option><option>Regretfully declines</option></select>
+      </label>
+      <label>Number of guests<input name="guests" type="number" min="1" max="6" value="1"></label>
+      <label>A note for the couple<textarea name="note" rows="3"></textarea></label>
+      <button type="submit">Send my reply</button>
+    </form>
+    <p class="ok" id="ok" role="status">Thank you. We can't wait to see you.</p>
+  </div>
+</section>
+
+<footer>Him &amp; Her · 5.12.2035</footer>
+
+<script>
+/* ---------- Settings you can edit ---------- */
+const WEDDING_DATE = new Date("2027-02-14T09:00:00+07:00");
+const VIDEO_URL = ""; // e.g. "bg.mp4" — plays over the animation when set
+
+/* ---------- Optional video background ---------- */
+(function(){
+  if(!VIDEO_URL) return;
+  const v=document.getElementById("vid");
+  v.src=VIDEO_URL;
+  v.addEventListener("canplay",()=>{v.classList.add("on");v.play().catch(()=>{});},{once:true});
+})();
+
+
+/* ---------- Animated background: gold light + petals ---------- */
+(function(){
+  const c=document.getElementById("bg"), x=c.getContext("2d");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,dpr,orbs=[],petals=[];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    W=c.clientWidth; H=c.clientHeight;
+    c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function seed(){
+    const n=W<600?14:26, p=W<600?16:30;
+    orbs=Array.from({length:n},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(30,110),vx:rnd(-.12,.12),vy:rnd(-.2,-.04),t:rnd(0,6.3),a:rnd(.05,.16)}));
+    petals=Array.from({length:p},()=>newPetal(true));
+  }
+  function newPetal(any){
+    return {x:rnd(0,W),y:any?rnd(-H,H):rnd(-60,-10),s:rnd(7,16),vy:rnd(.35,.9),sw:rnd(.6,1.6),ph:rnd(0,6.3),rot:rnd(0,6.3),vr:rnd(-.02,.02),h:Math.random()<.7?"#f1cfc9":"#fff4ea"};
+  }
+  function drawPetal(p){
+    x.save(); x.translate(p.x,p.y); x.rotate(p.rot); x.scale(1,.62+.38*Math.sin(p.ph*1.3));
+    x.globalAlpha=.78; x.fillStyle=p.h;
+    x.beginPath(); x.moveTo(0,-p.s); x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.7,0,p.s); x.bezierCurveTo(-p.s*.7,p.s*.7,-p.s*.9,-p.s*.6,0,-p.s); x.fill();
+    x.restore();
+  }
+  let time=0;
+  function frame(){
+    time+=.004;
+    const g=x.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,"#0b1c18");
+    g.addColorStop(.5+Math.sin(time)*.15,"#173d33");
+    g.addColorStop(1,"#241a2a");
+    x.globalAlpha=1; x.fillStyle=g; x.fillRect(0,0,W,H);
+
+    x.globalCompositeOperation="lighter";
+    for(const o of orbs){
+      if(!reduce){o.x+=o.vx+Math.sin(time*2+o.t)*.15; o.y+=o.vy; if(o.y<-o.r){o.y=H+o.r;o.x=rnd(0,W);}}
+      const a=o.a*(.7+.3*Math.sin(time*3+o.t));
+      const rg=x.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      rg.addColorStop(0,`rgba(217,185,122,${a})`); rg.addColorStop(1,"rgba(217,185,122,0)");
+      x.fillStyle=rg; x.beginPath(); x.arc(o.x,o.y,o.r,0,6.283); x.fill();
+    }
+    x.globalCompositeOperation="source-over";
+    for(const p of petals){
+      if(!reduce){p.y+=p.vy; p.x+=Math.sin(time*3*p.sw+p.ph)*.6; p.rot+=p.vr; p.ph+=.03; if(p.y>H+20) Object.assign(p,newPetal(false));}
+      drawPetal(p);
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  size(); seed(); frame();
+  let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();seed();if(reduce)frame();},150)});
+})();
+
+/* ---------- Countdown ---------- */
+(function(){
+  const el={d:d,h:h,m:m,s:s};
+  function tick(){
+    let t=Math.max(0,WEDDING_DATE-Date.now())/1000;
+    el.d.textContent=Math.floor(t/86400);
+    el.h.textContent=Math.floor(t%86400/3600);
+    el.m.textContent=Math.floor(t%3600/60);
+    el.s.textContent=Math.floor(t%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ---------- RSVP (shows a confirmation; connect to your own backend to collect replies) ---------- */
+document.getElementById("rsvp-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  e.target.style.display="none";
+  document.getElementById("ok").style.display="block";
+});
+</script>
+</body>
+</html>
